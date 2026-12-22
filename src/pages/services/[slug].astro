@@ -1,0 +1,164 @@
+---
+import Site from "@/layouts/Site.astro";
+import type { GetStaticPaths } from "astro";
+import ItemGrid from "@/components/ItemGrid.astro";
+import { CtaBand } from "@/components/Blocks";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import { Ph, ph } from "@/components/icons";
+import { contact, services } from "@/lib/content";
+import { servicePages } from "@/lib/pages";
+import { process } from "@/lib/products";
+const eyebrow = "font-display text-sm font-bold uppercase tracking-widest text-brand-ink";
+
+export const getStaticPaths = (() => servicePages.map((s) => ({ params: { slug: s.slug } }))) satisfies GetStaticPaths;
+
+const s = servicePages.find((x) => x.slug === Astro.params.slug)!;
+const others = services.filter((o) => o.slug !== s.slug);
+---
+
+<Site title={`${s.label} | National Dispatching`} description={s.sub}>
+  <Header client:load />
+  <main id="main-content" class="flex-1">
+    <section class="bg-bedrock">
+      <div class="mx-auto grid max-w-[1280px] items-center gap-10 px-5 py-16 md:grid-cols-[1.25fr_0.75fr] md:px-8 md:py-24">
+        <div>
+          <p class="font-display text-sm font-bold uppercase tracking-widest text-brand">Our Services · {s.label}</p>
+          <h1 class="mt-4 text-white">{s.headline}</h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-seam">{s.sub}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={contact.quoteHref}
+              class="whitespace-nowrap inline-flex items-center justify-center rounded-lg bg-brand px-7 py-3.5 font-display text-base font-bold text-bedrock transition-colors hover:bg-brand-hover"
+            >
+              Request a quote
+            </a>
+            {s.brochure && (
+              <a
+                href={s.brochure}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whitespace-nowrap inline-flex items-center justify-center rounded-lg border-2 border-seam px-7 py-3.5 font-display text-base font-bold text-seam transition-colors hover:border-brand hover:text-brand"
+              >
+                Download our brochure
+              </a>
+            )}
+          </div>
+        </div>
+        <div class="rounded-2xl border border-seam bg-white p-7 shadow-lg">
+          {s.image && <img src={s.image} alt="" class="mb-5 aspect-[4/3] w-full rounded-xl object-cover" />}
+          <p class="font-display text-xs font-bold uppercase tracking-widest text-brand-ink">One call</p>
+          <p class="mt-3 font-display text-3xl leading-tight font-bold text-bedrock">One source for every project need</p>
+          <p class="mt-2 text-sm leading-relaxed text-shale">
+            Rentals, materials, trucking and subcontracting, coordinated by one dispatch team.
+          </p>
+          <div class="my-5 h-px bg-seam" />
+          <ul class="space-y-3 text-sm font-semibold text-bedrock">
+            {["5,000+ local partners nationwide", "Service territory in all 50 states", "Customized project support"].map((b) => (
+              <li class="flex items-start gap-2.5">
+                <Ph d={ph.checkCircle} className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" />
+                {b}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-seam bg-chalk">
+      <div class="mx-auto max-w-[1280px] px-5 py-8 md:px-8">
+        <ul class="grid gap-4 text-sm font-semibold text-bedrock sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["5,072+", "projects served"],
+            ["5,340+", "service locations"],
+            ["12+", "years in business"],
+          ].map(([n, t]) => (
+            <li class="flex items-center gap-3 rounded-xl border border-seam bg-white px-4 py-3">
+              <span class="font-mono text-lg text-brand-ink">{n}</span>
+              {t}
+            </li>
+          ))}
+          <li class="flex items-center gap-3 rounded-xl border border-seam bg-white px-4 py-3">
+            <a href={contact.tel} class="font-mono text-lg text-bedrock transition-colors hover:text-brand-ink">
+              {contact.phone}
+            </a>
+            central dispatch
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bg-chalk py-16 md:py-24">
+      <div class="mx-auto grid max-w-[1280px] items-start gap-10 px-5 md:grid-cols-[1fr_340px] md:gap-12 md:px-8">
+        <div class="space-y-16">
+          <div>
+            <div class="mb-8">
+              <p class={eyebrow}>What we offer</p>
+              <h2 class="mt-3 text-bedrock">{s.label}</h2>
+            </div>
+            <ItemGrid items={s.items} />
+          </div>
+          {s.sections?.map((sec) => (
+            <div>
+              <div class="mb-8">
+                <p class={eyebrow}>{sec.eyebrow}</p>
+                <h2 class="mt-3 text-bedrock">{sec.title}</h2>
+              </div>
+              {sec.image && <img src={sec.image} alt="" loading="lazy" class="mb-6 w-full rounded-2xl border border-seam bg-white object-contain" />}
+              <ItemGrid items={sec.items} />
+            </div>
+          ))}
+        </div>
+        <aside class="flex flex-col gap-4 md:sticky md:top-24">
+          <div class="rounded-2xl border border-seam bg-white p-6">
+            <p class="font-display text-xs font-bold uppercase tracking-widest text-brand-ink">How we work</p>
+            <dl class="mt-3 divide-y divide-seam text-sm">
+              {process.map(([title, body]) => (
+                <div class="py-2.5">
+                  <dt class="font-display font-semibold text-bedrock">{title}</dt>
+                  <dd class="mt-0.5 text-shale">{body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div class="rounded-2xl bg-brand/15 p-5">
+            <p class="font-display text-xs font-bold uppercase tracking-widest text-brand-ink">Need it sooner?</p>
+            <p class="mt-1 text-sm leading-relaxed text-shale">
+              Call{" "}
+              <a href={contact.tel} class="font-mono font-semibold text-bedrock hover:text-brand-ink">
+                {contact.phone}
+              </a>{" "}
+              or email{" "}
+              <a href={`mailto:${contact.email}`} class="font-semibold text-brand-ink hover:text-bedrock">
+                {contact.email}
+              </a>
+              .
+            </p>
+          </div>
+          <div class="rounded-2xl border border-seam bg-white p-6">
+            <p class="font-display text-xs font-bold uppercase tracking-widest text-brand-ink">Other services</p>
+            <ul class="mt-3 space-y-2">
+              {others.map((o) => (
+                <li>
+                  <a href={o.href} class="font-display text-sm font-semibold text-bedrock hover:text-brand-ink">
+                    {o.label} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <CtaBand
+      title="Not sure what you need? Give us a call to find out"
+      body="A team member will respond to you shortly with the equipment, materials and logistics your project needs."
+      cta={[
+        { label: "Request a Quote", href: contact.quoteHref },
+        { label: "Browse Equipment", href: "/equipment" },
+      ]}
+    />
+  </main>
+  <Footer />
+</Site>

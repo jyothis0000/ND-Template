@@ -1,4 +1,4 @@
-"""Scrape nationaldispatching.com equipment catalog -> lib/data/catalog.json + public/images/catalog/*."""
+"""Scrape nationaldispatching.com equipment catalog -> src/lib/data/catalog.json + public/images/catalog/*."""
 import html as H
 import json
 import os
@@ -110,8 +110,8 @@ out = {
     "categories": [{k: c[k] for k in ("slug", "label", "title", "intro", "count")} for c in cats],
     "products": [{k: products[s][k] for k in ("slug", "ndSlug", "label", "category", "overview", "day", "week", "month", "image")} for s in order],
 }
-os.makedirs(os.path.join(ROOT, "lib", "data"), exist_ok=True)
-json.dump(out, open(os.path.join(ROOT, "lib", "data", "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+os.makedirs(os.path.join(ROOT, "src", "lib", "data"), exist_ok=True)
+json.dump(out, open(os.path.join(ROOT, "src", "lib", "data", "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("categories", len(out["categories"]), "products", len(out["products"]))
 print("missing overview", [p["slug"] for p in out["products"] if not p["overview"]])
 print("missing rates", [p["slug"] for p in out["products"] if not p["day"]])

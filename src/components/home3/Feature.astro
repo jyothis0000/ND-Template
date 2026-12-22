@@ -1,0 +1,14 @@
+---
+// A /home3 feature card: text on top, a UI preview (the slot) below.
+interface Props { c: { title: string; text: string; href: string } }
+const { c } = Astro.props;
+---
+
+<div class="feature">
+  <div class="span-text">
+    <h3>{c.title}</h3>
+    <p>{c.text}</p>
+    <a class="more" href={c.href}>Learn more</a>
+  </div>
+  <div class="span-media"><slot /></div>
+</div>

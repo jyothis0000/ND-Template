@@ -1,0 +1,17 @@
+---
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import SearchResults from "@/components/SearchResults";
+import Site from "@/layouts/Site.astro";
+import { posts } from "@/lib/blog";
+
+const index = posts.map(({ html: _, ...p }) => p);
+---
+
+<Site title="Search | National Dispatching">
+  <Header client:load />
+  <main id="main-content" class="flex-1">
+    <SearchResults client:load posts={index} />
+  </main>
+  <Footer />
+</Site>

@@ -1,0 +1,23 @@
+---
+import type { ServiceItem } from "@/lib/pages";
+
+interface Props {
+  items: ServiceItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="grid gap-6 sm:grid-cols-2">
+  {
+    items.map((it) => (
+      <div class="group overflow-hidden rounded-xl border border-seam bg-white">
+        {it.image && <img src={it.image} alt={it.title} loading="lazy" class="aspect-[16/10] w-full object-cover" />}
+        <div class="p-5">
+          <h3 class="font-display text-lg font-bold text-bedrock transition-colors group-hover:text-brand-ink">{it.title}</h3>
+          {it.body && <p class="mt-2 text-sm leading-relaxed text-shale">{it.body}</p>}
+        </div>
+      </div>
+    ))
+  }
+</div>

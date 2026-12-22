@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from "astro";
+import EquipmentListing from "@/components/EquipmentListing.astro";
+import { categories } from "@/lib/content";
+
+export const getStaticPaths = (() => categories.map((c) => ({ params: { category: c.slug }, props: { c } }))) satisfies GetStaticPaths;
+
+const { c } = Astro.props;
+---
+
+<EquipmentListing category={c} title={`${c.title} | National Dispatching`} description={c.intro[0]} />

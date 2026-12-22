@@ -1,4 +1,4 @@
-"""Scrape nationaldispatching.com blog + service pages -> lib/data/{blog,services}.json + public/images/{blog,services}/*."""
+"""Scrape nationaldispatching.com blog + service pages -> src/lib/data/{blog,services}.json + public/images/{blog,services}/*."""
 import hashlib
 import html as H
 import json
@@ -13,7 +13,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT, CACHE = sys.argv[1], sys.argv[2]
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36"}
 BASE = "https://nationaldispatching.com"
-catalog = json.load(open(os.path.join(ROOT, "lib", "data", "catalog.json"), encoding="utf-8"))
+catalog = json.load(open(os.path.join(ROOT, "src", "lib", "data", "catalog.json"), encoding="utf-8"))
 product_slugs = {p["ndSlug"]: p["slug"] for p in catalog["products"]}
 category_slugs = {c["slug"] for c in catalog["categories"]}
 SERVICES = {
@@ -158,7 +158,7 @@ with ThreadPoolExecutor(8) as ex:
     list(ex.map(fetch_post, posts))
 for p in posts:
     p.pop("thumb", None)
-json.dump(posts, open(os.path.join(ROOT, "lib", "data", "blog.json"), "w", encoding="utf-8"), ensure_ascii=False)
+json.dump(posts, open(os.path.join(ROOT, "src", "lib", "data", "blog.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print("blog empty bodies", [p["slug"] for p in posts if len(p["html"]) < 200])
 
 # ---------------- card-style service pages
@@ -207,4 +207,4 @@ for nd, slug in SERVICES.items():
         del entry["raw"]
     services.append(entry)
     print(slug, len(entry.get("items", [])), entry.get("headline", "")[:60])
-json.dump(services, open(os.path.join(ROOT, "lib", "data", "services.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(services, open(os.path.join(ROOT, "src", "lib", "data", "services.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

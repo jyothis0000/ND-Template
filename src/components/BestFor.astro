@@ -1,0 +1,27 @@
+---
+import { Ph, ph } from "@/components/icons";
+
+interface Props {
+  items: string[];
+  small?: boolean;
+}
+
+const { items, small } = Astro.props;
+---
+
+<div class={`flex flex-wrap ${small ? "gap-1.5" : "gap-2"}`}>
+  {
+    items.map((b) => (
+      <span
+        class={
+          small
+            ? "inline-flex items-center gap-1 rounded-full bg-bedrock text-chalk px-2.5 py-1 text-xs font-medium"
+            : "inline-flex items-center gap-1.5 rounded-full bg-bedrock px-3 py-1.5 font-display text-xs font-medium text-chalk"
+        }
+      >
+        <Ph d={ph.checkCircle} className="h-3.5 w-3.5 shrink-0 text-brand" />
+        {b}
+      </span>
+    ))
+  }
+</div>

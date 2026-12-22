@@ -1,0 +1,83 @@
+---
+import { pageCount, pageOf, postCategories } from "@/lib/blog";
+import { contact } from "@/lib/content";
+import Site from "@/layouts/Site.astro";
+import { PostCard, SearchBox } from "./BlogCards";
+import { CtaBand } from "./Blocks";
+import Footer from "./Footer";
+import Header from "./Header";
+
+// The reference "Project Guides" index, paginated 12 per page.
+interface Props {
+  page: number;
+  title: string;
+  description?: string;
+}
+
+const { page, title, description } = Astro.props;
+const items = pageOf(page);
+const pageHref = (n: number) => (n === 1 ? "/blog" : `/blog/page/${n}`);
+---
+
+<Site title={title} description={description}>
+  <Header client:load />
+  <main id="main-content" class="flex-1">
+    <section class="bg-chalk py-12 md:py-20">
+      <div class="mx-auto max-w-[1280px] px-5 md:px-8">
+        <p class="mb-4 font-display text-sm font-bold uppercase tracking-widest text-brand-ink">Blog</p>
+        <h1 class="text-bedrock">Construction Insights</h1>
+        <p class="mt-4 max-w-2xl text-lg text-shale">
+          Equipment guides, material ordering tips and procurement know-how from the National Dispatching team.
+        </p>
+        <SearchBox placeholder="Search articles and equipment…" />
+        <div class="mt-6 flex flex-wrap gap-2">
+          {postCategories.map(([c, n]) => (
+            <a
+              href={`/search?q=${encodeURIComponent(c)}`}
+              class="rounded-full border border-seam bg-white px-3 py-1.5 text-xs font-semibold text-bedrock transition-colors hover:border-brand-ink hover:text-brand-ink"
+            >
+              {c} <span class="font-normal text-clay">({n})</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="bg-white py-12 md:py-20">
+      <div class="mx-auto max-w-[1280px] px-5 md:px-8">
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((p) => (
+            <PostCard p={p} />
+          ))}
+        </div>
+        <nav class="mt-12 flex items-center justify-center gap-4" aria-label="Blog pagination">
+          {page > 1 ? (
+            <a href={pageHref(page - 1)} class="rounded-lg border border-seam bg-white px-4 py-2 font-display font-bold text-bedrock transition-colors hover:border-brand-ink hover:text-brand-ink">
+              &larr; Previous
+            </a>
+          ) : (
+            <span class="rounded-lg border border-seam bg-chalk px-4 py-2 font-display font-bold text-clay">&larr; Previous</span>
+          )}
+          <span class="font-mono text-sm text-shale">
+            Page {page} of {pageCount}
+          </span>
+          {page < pageCount ? (
+            <a href={pageHref(page + 1)} class="rounded-lg border border-seam bg-white px-4 py-2 font-display font-bold text-bedrock transition-colors hover:border-brand-ink hover:text-brand-ink">
+              Next &rarr;
+            </a>
+          ) : (
+            <span class="rounded-lg border border-seam bg-chalk px-4 py-2 font-display font-bold text-clay">Next &rarr;</span>
+          )}
+        </nav>
+      </div>
+    </section>
+    <CtaBand
+      title="Ready to start your project?"
+      body="Browse our rental equipment, or tell us what the job needs and we'll source it."
+      cta={[
+        { label: "Browse Equipment", href: "/equipment" },
+        { label: "Request a Quote", href: contact.quoteHref },
+      ]}
+    />
+  </main>
+  <Footer />
+</Site>

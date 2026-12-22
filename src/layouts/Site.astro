@@ -1,0 +1,86 @@
+---
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/plus-jakarta-sans";
+import "leaflet/dist/leaflet.css";
+import "@/styles/globals.css";
+
+// Layout for the original site (home1 and every inner page). /home2 uses layouts/Home2.astro,
+// so the two designs' global styles never load on the same page.
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "National Dispatching | Reliable Equipment Rentals & Material Supply Across the U.S",
+  description = "One stop solution for all your construction equipment rentals and services. Rentals, materials, trucking, subcontracting, and procurement & dispatching nationwide.",
+} = Astro.props;
+
+// Hides [data-reveal] blocks before first paint; failsafe un-hides them if JS never runs.
+const revealBoot = `(function(){var d=document.documentElement;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('hg-reveal');window.__hgRevealFailsafe=setTimeout(function(){d.classList.remove('hg-reveal')},4000)})();`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <script is:inline set:html={revealBoot} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+    <slot />
+    <script>
+      // Port of the reference scroll-reveal: fades [data-reveal] in, and the children of
+      // [data-reveal-stagger] one after another, the first time they scroll into view.
+      // A MutationObserver picks up blocks that islands render after load (cart, search results).
+      const STAGGER_MS = 70;
+      const MAX_STAGGER = 6;
+      const SELECTOR = "[data-reveal], [data-reveal-stagger]";
+      const root = document.documentElement;
+      clearTimeout((window as { __hgRevealFailsafe?: ReturnType<typeof setTimeout> }).__hgRevealFailsafe);
+
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+        root.classList.remove("hg-reveal");
+      } else {
+        const reveal = (el: Element | null, delay = 0) => {
+          if (!(el instanceof HTMLElement)) return;
+          if (delay) el.style.setProperty("--hg-reveal-delay", `${delay}ms`);
+          el.classList.add("hg-revealed");
+        };
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const el = entry.target;
+              obs.unobserve(el);
+              if (!el.hasAttribute("data-reveal-stagger")) {
+                reveal(el);
+                continue;
+              }
+              Array.from(el.children).forEach((child, i) => {
+                const target = getComputedStyle(child).display === "contents" ? child.firstElementChild : child;
+                reveal(target, Math.min(i, MAX_STAGGER) * STAGGER_MS);
+              });
+            }
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -10% 0px" },
+        );
+        const seen = new WeakSet<Element>();
+        const scan = () =>
+          document.querySelectorAll(SELECTOR).forEach((el) => {
+            if (seen.has(el)) return;
+            seen.add(el);
+            io.observe(el);
+          });
+        scan();
+        new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+      }
+    </script>
+  </body>
+</html>

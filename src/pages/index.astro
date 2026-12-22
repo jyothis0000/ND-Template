@@ -1,0 +1,73 @@
+---
+import Site from "@/layouts/Site.astro";
+
+// Template listing: the homepage designs. Previews are 1440×900 captures of each page.
+const templates = [
+  {
+    href: "/home1",
+    name: "Home 1",
+    title: "Equipment rentals",
+    text: "Quote-first homepage with the equipment catalog, product pages, services, blog, cart and checkout.",
+    img: "/images/templates/home1.jpg",
+  },
+  {
+    href: "/home2",
+    name: "Home 2",
+    title: "Showcase",
+    text: "Full-screen, scroll-driven homepage with a sliding hero, work gallery and smooth scrolling.",
+    img: "/images/templates/home2.jpg",
+  },
+  {
+    href: "/home3",
+    name: "Home 3",
+    title: "Platform",
+    text: "Editorial homepage with mega menus, a serif product list, animated service previews and dark feature bands.",
+    img: "/images/templates/home3.jpg",
+  },
+];
+---
+
+<Site title="Templates | National Dispatching" description="Choose a National Dispatching homepage template.">
+  <header class="border-b border-seam bg-white">
+    <div class="mx-auto flex max-w-[1280px] items-center px-5 py-5 md:px-8">
+      <img src="/images/logo-dark.svg" alt="National Dispatching" class="h-9 w-auto md:h-11" width="444" height="131" />
+    </div>
+  </header>
+
+  <main id="main-content" class="min-h-[70vh] bg-chalk py-16 md:py-24">
+    <div class="mx-auto max-w-[1280px] px-5 md:px-8">
+      <p class="font-mono text-xs font-medium tracking-widest text-brand-ink uppercase">Templates</p>
+      <h1 class="mt-3 font-display text-4xl font-extrabold tracking-tight text-bedrock md:text-5xl">Choose a homepage</h1>
+      <p class="mt-4 max-w-xl text-lg text-shale">Three homepage designs for National Dispatching. Open one to preview it.</p>
+
+      <ul class="mt-12 grid gap-8 md:grid-cols-2 md:gap-10">
+        {
+          templates.map((t) => (
+            <li>
+              <a href={t.href} class="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bedrock">
+                <div class="overflow-hidden rounded-2xl border border-seam bg-white shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:shadow-xl">
+                  <div class="flex gap-1.5 border-b border-seam px-4 py-3" aria-hidden="true">
+                    <span class="size-2.5 rounded-full bg-seam" />
+                    <span class="size-2.5 rounded-full bg-seam" />
+                    <span class="size-2.5 rounded-full bg-seam" />
+                  </div>
+                  <img src={t.img} alt={`${t.name} preview`} width="1440" height="900" loading="lazy" class="aspect-[16/10] w-full object-cover object-top" />
+                </div>
+                <div class="mt-5 flex flex-col items-start gap-4 sm:flex-row sm:justify-between sm:gap-6">
+                  <div>
+                    <p class="font-mono text-xs font-medium tracking-widest text-shale uppercase">{t.name}</p>
+                    <h2 class="mt-1 font-display text-2xl font-bold text-bedrock">{t.title}</h2>
+                    <p class="mt-2 text-shale">{t.text}</p>
+                  </div>
+                  <span class="mt-1 inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand px-5 py-3 font-display font-bold text-bedrock transition-colors group-hover:bg-brand-hover">
+                    View demo <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </main>
+</Site>

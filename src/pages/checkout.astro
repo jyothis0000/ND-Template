@@ -1,0 +1,21 @@
+---
+import Site from "@/layouts/Site.astro";
+import { CheckoutView } from "@/components/CartPages";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+---
+
+<Site title="Checkout | National Dispatching">
+  <Header client:load />
+  <main id="main-content" class="flex-1">
+    <section class="bg-chalk py-10 md:py-16">
+      <div class="mx-auto max-w-[1280px] px-5 md:px-8">
+        <div class="mb-8 text-center">
+          <h1 class="text-bedrock">Checkout</h1>
+        </div>
+        <CheckoutView client:load />
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Site>

@@ -1,0 +1,42 @@
+---
+import "@fontsource/poppins/300.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
+import "@/styles/home2.css";
+import { ExploreCursor, PrivacyNote, SmoothScroll } from "@/components/home2/Chrome";
+
+// Layout for /home2 (the second homepage design).
+// Its own fonts, global CSS, smooth scroll and cursor stay on these pages.
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "National Dispatching | Reliable Equipment Rentals & Material Supply Across the U.S.",
+  description = "One stop solution for construction equipment rentals, materials, trucking, subcontracting, procurement and dispatching — from Fresno, California, through 5,000+ local partners nationwide.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/images/home2/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/home2/favicon.png" />
+    <!-- the browser's own chrome (mobile address bar) in the brand's near-black -->
+    <meta name="theme-color" content="#141414" />
+  </head>
+  <body>
+    <SmoothScroll client:load />
+    <slot />
+    <ExploreCursor client:load />
+    <PrivacyNote client:load />
+  </body>
+</html>

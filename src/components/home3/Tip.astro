@@ -1,0 +1,10 @@
+---
+// "Disclosures" pill that shows its notes on hover or focus.
+interface Props { notes: string[]; dark?: boolean }
+const { notes, dark } = Astro.props;
+---
+
+<div class:list={["tip", { dark }]}>
+  <button type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" /><path d="M8 7v4.4M8 4.6v.9" /></svg>Disclosure</button>
+  <div class="tip-body" role="tooltip"><div>{notes.map((n) => <p>{n}</p>)}</div></div>
+</div>

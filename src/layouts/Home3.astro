@@ -1,0 +1,33 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/inter-tight";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@/styles/home3.css";
+
+// Layout for /home3, the public.com-style homepage. Like Home2.astro it has its own fonts and CSS,
+// so none of the other designs' global styles load here.
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "National Dispatching | Equipment Rentals, Materials & Trucking Nationwide",
+  description = "One call for equipment rentals, materials, trucking, subcontracting and procurement. Published rates, delivered to job sites across the U.S.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <meta name="theme-color" content="#ffffff" />
+  </head>
+  <body class="h3">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <slot />
+  </body>
+</html>
